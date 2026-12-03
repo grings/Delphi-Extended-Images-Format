@@ -1,0 +1,44 @@
+package codimg;
+
+{$R *.res}
+{$IFDEF IMPLICITBUILDING This IFDEF should not be used by users}
+{$ALIGN 8}
+{$ASSERTIONS ON}
+{$BOOLEVAL OFF}
+{$DEBUGINFO OFF}
+{$EXTENDEDSYNTAX ON}
+{$IMPORTEDDATA ON}
+{$IOCHECKS ON}
+{$LOCALSYMBOLS ON}
+{$LONGSTRINGS ON}
+{$OPENSTRINGS ON}
+{$OPTIMIZATION OFF}
+{$OVERFLOWCHECKS ON}
+{$RANGECHECKS ON}
+{$REFERENCEINFO ON}
+{$SAFEDIVIDE OFF}
+{$STACKFRAMES ON}
+{$TYPEDADDRESS OFF}
+{$VARSTRINGCHECKS ON}
+{$WRITEABLECONST OFF}
+{$MINENUMSIZE 1}
+{$IMAGEBASE $400000}
+{$DEFINE DEBUG}
+{$ENDIF IMPLICITBUILDING}
+{$IMPLICITBUILD ON}
+
+requires
+  rtl,
+  vcl,
+  vclimg;
+
+contains
+  Cod.Imaging.Utils in 'source\Cod.Imaging.Utils.pas',
+  Cod.Imaging.Heif in 'source\Cod.Imaging.Heif.pas',
+  Cod.Imaging.Internal.Heif in 'source\Cod.Imaging.Internal.Heif.pas',
+  Cod.Imaging.PNGUtils in 'source\Cod.Imaging.PNGUtils.pas',
+  Cod.Imaging.Internal.libwebp in 'source\Cod.Imaging.Internal.libwebp.pas',
+  Cod.Imaging.Internal.WebPHelpers in 'source\Cod.Imaging.Internal.WebPHelpers.pas',
+  Cod.Imaging.WebP in 'source\Cod.Imaging.WebP.pas';
+
+end.

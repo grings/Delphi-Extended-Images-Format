@@ -127,7 +127,10 @@ end;
 
 procedure TRGBAPixelHelper.WriteTo(var R, G, B, A: Byte);
 begin
-  WriteTo(@R, @G, @B, @A);
+  R := GetR;
+  G := GetG;
+  B := GetB;
+  A := GetAlpha;
 end;
 
 procedure TRGBAPixelHelper.WriteTo(R, G, B, A: PByte);
@@ -138,6 +141,8 @@ begin
     G^ := GetG;
   if B <> nil then
     B^ := GetB;
+  if A <> nil then
+    A^ := GetAlpha;
 end;
 
 end.
